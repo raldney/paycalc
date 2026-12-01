@@ -182,7 +182,7 @@ Inclui **Golden Test Cases** validados em `Decimal`, **property-based tests** (`
 
 ## Apoie o Projeto
 
-Se o **PayCalc** já te economizou alguns reais no checkout e você quiser apoiar o desenvolvimento (sem 5% de taxa de intermediários):
+O **PayCalc** é open-source e gratuito. Se a ferramenta economizou tempo ou dinheiro no seu checkout, considere apoiar o desenvolvimento:
 
 - **GitHub Sponsors:** [![GitHub Sponsors](https://img.shields.io/badge/Sponsor-raldney-ea4aaa?logo=github-sponsors&logoColor=white)](https://github.com/sponsors/raldney)
 - **Pix (Chave Aleatória):**
