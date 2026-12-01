@@ -177,3 +177,15 @@ cargo clippy --all-targets -- -D warnings
 ```
 
 Inclui **Golden Test Cases** validados em `Decimal`, **property-based tests** (`proptest` de monotonicidade e fuzzing zero-panic), testes de parser pt-BR/TOML e **snapshots headless de UI** com `ratatui::backend::TestBackend`.
+
+---
+
+## Apoie o Projeto
+
+Se o **PayCalc** já te economizou alguns reais no checkout e você quiser apoiar o desenvolvimento (sem 5% de taxa de intermediários):
+
+- **GitHub Sponsors:** [![GitHub Sponsors](https://img.shields.io/badge/Sponsor-raldney-ea4aaa?logo=github-sponsors&logoColor=white)](https://github.com/sponsors/raldney)
+- **Pix (Chave Aleatória):**
+  ```text
+  8b338dc2-162a-43bd-9363-028297b4acb5
+  ```
