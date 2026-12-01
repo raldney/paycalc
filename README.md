@@ -177,9 +177,3 @@ cargo clippy --all-targets -- -D warnings
 ```
 
 Inclui **Golden Test Cases** validados em `Decimal`, **property-based tests** (`proptest` de monotonicidade e fuzzing zero-panic), testes de parser pt-BR/TOML e **snapshots headless de UI** com `ratatui::backend::TestBackend`.
-
----
-
-## Documentação
-
-Consulte o [PRD.md](PRD.md) para as especificações completas de produto, arquitetura e critérios de aceite.
