@@ -4,7 +4,7 @@
 > Descubra o veredito exato no terminal em milissegundos — com precisão decimal absoluta e zero telemetria.
 
 ![Rust](https://img.shields.io/badge/Rust-2021-orange?logo=rust)
-![Ratatui](https://img.shields.io/badge/TUI-Ratatui%200.29-00ADD8)
+![Ratatui](https://img.shields.io/badge/TUI-Ratatui%200.30-00ADD8)
 ![Air-Gapped](https://img.shields.io/badge/Network-100%25%20Offline-brightgreen)
 ![Cross-Platform](https://img.shields.io/badge/Platform-Linux%20%7C%20Windows-blue)
 
