@@ -1,4 +1,16 @@
 /target
+mobile/node_modules
+mobile/.expo
+mobile/android
+mobile/ios
+mobile/dist
+mobile/web-build
+.claude/
+*.apk
+*.aab
+*.ipa
+*.keystore
+*.jks
 *.swp
 *.swo
 .DS_Store

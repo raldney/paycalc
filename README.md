@@ -1,16 +1,36 @@
-# PayCalc TUI
+<p align="center">
+  <img src="mobile/assets/icon.png" alt="PayCalc Logo" width="96" />
+</p>
 
-> **Pix à vista com desconto ou Cartão parcelado sem juros + CDI + IR Regressivo + Cashback?**  
-> Descubra o veredito exato no terminal em milissegundos — com precisão decimal absoluta e zero telemetria.
+<h1 align="center">PayCalc</h1>
 
-![Rust](https://img.shields.io/badge/Rust-2021-orange?logo=rust)
-![Ratatui](https://img.shields.io/badge/TUI-Ratatui%200.30-00ADD8)
-![Air-Gapped](https://img.shields.io/badge/Network-100%25%20Offline-brightgreen)
-![Cross-Platform](https://img.shields.io/badge/Platform-Linux%20%7C%20Windows-blue)
+<p align="center">
+  <strong>Pix à vista com desconto ou Cartão parcelado sem juros + CDI + IR Regressivo + Cashback?</strong><br/>
+  Descubra o veredito exato em milissegundos no terminal (Rust) ou no celular (React Native) — com precisão decimal absoluta e 100% offline.
+</p>
+
+<p align="center">
+  <a href="https://github.com/raldney/paycalc/actions/workflows/ci.yml"><img src="https://github.com/raldney/paycalc/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT" /></a>
+  <img src="https://img.shields.io/badge/Rust-2021-orange?logo=rust" alt="Rust" />
+  <img src="https://img.shields.io/badge/TUI-Ratatui%200.30-00ADD8" alt="Ratatui" />
+  <img src="https://img.shields.io/badge/Mobile-Expo%20%2F%20React%20Native-000020?logo=expo" alt="Expo" />
+  <img src="https://img.shields.io/badge/Network-100%25%20Offline-brightgreen" alt="Offline" />
+</p>
 
 ---
 
-## Preview
+## Plataformas
+
+| Interface | Stack | Ideal para | Precisão |
+|---|---|---|---|
+| **TUI Interativa** | Rust + Ratatui + Crossterm | Checkout rápido no desktop Linux/Windows/macOS | `rust_decimal` (28 dígitos) |
+| **CLI One-Shot (`--json`)** | Rust + Clap | Scripts, aliases e automações | `rust_decimal` (28 dígitos) |
+| **App Mobile** (`mobile/`) | React Native + Expo Router | Compras no celular (iOS, Android e Web) | `decimal.js` (paridade 100%) |
+
+---
+
+## Preview (TUI)
 
 ```text
 ┌─ PayCalc TUI [xp] ─────────────────────┬─ Veredito & Projeção ───────────────────────┐
@@ -35,20 +55,15 @@
 
 ## Principais Recursos
 
-- **Precisão Financeira Absoluta:** 100% `rust_decimal` (zero `f32`/`f64`), aritmética `checked_*` sem panics e arredondamento comercial brasileiro (`MidpointAwayFromZero`).
-- **IR Regressivo da Receita Federal (V2.0):** Conversão composta de CDI anual (`(1 + r_aa)^(1/12) - 1`) em `Decimal` puro + faixas regressivas automáticas (`22,5%` até 6m, `20%` 7–12m, `17,5%` 13–24m, `15%` >24m) com toggle `Ctrl+T` (ex.: CDB vs. LCI/LCA isenta).
-- **Veredito Completo:** Exibe **Vantagem Hoje (VP)**, **Saldo Final (VF)**, **Desconto Pix de Equilíbrio (%)**, **Cashback do Cartão** e **IR Regressivo Estimado**.
-- **TUI Reativa & Responsiva:** Loop 100% event-driven (`0%` CPU em idle, `< 2ms` por tecla), layout adaptativo (`>= 76` cols split / `< 76` cols empilhado), barras divergentes para saldos negativos, suporte a `NO_COLOR`, pt-BR (`,` e `.`) e `Paste` inteligente (`R$ 1.299,90` → `1299,90`).
-- **Modo CLI One-Shot + `--json`:** Ideal para scripts, aliases e consultas instantâneas sem abrir a TUI.
-- **Perfis de Cartão em TOML:** Alterne entre perfis pré-configurados (`Ctrl+P` na TUI ou `--profile` no CLI).
-- **Air-Gapped por Design:** Zero chamadas HTTP, zero telemetria, zero crates de rede no `Cargo.lock`.
+- **Precisão Financeira Absoluta:** 100% `rust_decimal` (Rust) e `decimal.js` (Mobile), zero `f32`/`f64`, aritmética segura sem panics e arredondamento comercial brasileiro (`MidpointAwayFromZero`).
+- **IR Regressivo da Receita Federal:** Conversão composta de CDI anual (`(1 + r_aa)^(1/12) - 1`) + tabela regressiva automática (`22,5%` até 6m, `20%` 7–12m, `17,5%` 13–24m, `15%` >24m) com toggle para aplicações isentas (LCI/LCA).
+- **Veredito Completo:** **Vantagem Hoje (VP)**, **Saldo Final (VF)**, **Desconto Pix de Equilíbrio (%)**, **Cashback do Cartão** e **IR Regressivo Estimado**.
+- **Perfis de Cartão:** Suporte a perfis via `config.toml` no desktop e persistência local (`AsyncStorage`) no app mobile.
+- **100% Offline & Air-Gapped:** Zero telemetria, zero chamadas HTTP e verificação automática de ausência de crates de rede no CI.
 
 ---
 
-## Instalação & Build
-
-### Pré-requisitos
-- Rust toolchain (`rustc` / `cargo` stable)
+## Instalação & Uso — Terminal (Rust)
 
 ### Compilar localmente
 
@@ -56,21 +71,11 @@
 git clone https://github.com/raldney/paycalc.git
 cd paycalc
 cargo build --release
-```
-
-O binário otimizado (`LTO` + `strip`) será gerado em `target/release/paycalc`.
-
-Opcionalmente, instale no seu `PATH`:
-
-```bash
+# Opcional: instalar globalmente no PATH
 cargo install --path .
 ```
 
----
-
-## Uso
-
-### 1. TUI Interativa (padrão)
+### TUI Interativa
 
 ```bash
 paycalc
@@ -85,42 +90,34 @@ paycalc --profile xp
 | `Ctrl+T` | Ligar/desligar **IR Regressivo** (no modo `% a.a.`) |
 | `Ctrl+M` | Alternar taxa entre **CDI Bruto (% a.a.)** e **Rend. Líq. (% a.m.)** |
 | `Ctrl+P` | Ciclar entre perfis do `config.toml` |
-| `PgUp` / `PgDn` | Rolar evolução mensal (útil para 12x–120x) |
+| `PgUp` / `PgDn` | Rolar evolução mensal (12x–120x) |
 | `Ctrl+R` | Limpar campos e restaurar padrões |
 | `Esc` / `Ctrl+C` / `Ctrl+Q` | Sair com restauração limpa do terminal |
 
----
-
-### 2. Modo CLI One-Shot
+### CLI One-Shot & JSON
 
 ```bash
-# Exemplo com IR Regressivo (padrão: 14,25% a.a. + IR)
+# Padrão: 14,25% a.a. + IR Regressivo
 paycalc --total 1000 --pix 5 --parcelas 10 --cashback 0
 
-# Mesmo cenário em aplicação isenta de IR (ex.: LCI/LCA)
+# Aplicação isenta de IR (LCI/LCA)
 paycalc --total 1000 --pix 5 --parcelas 10 --cashback 0 --no-ir
 
-# Informando CDI anual customizado e saída em JSON
+# CDI anual customizado + saída JSON
 paycalc --total 1000 --pix 2 --parcelas 10 --cdi-aa 14,25 --cashback 1 --json
 
-# Modo taxa líquida mensal direta (sem IR adicional)
+# Taxa líquida mensal direta
 paycalc --total 1000 --pix 2 --parcelas 10 --cdi 0,85 --cashback 1
 
 # Listar perfis configurados
 paycalc --list-profiles
 ```
 
----
-
-## Perfis (`config.toml`)
-
-O PayCalc resolve automaticamente o arquivo de configuração por sistema operacional:
+### Perfis (`config.toml`)
 
 - **Linux:** `~/.config/paycalc/config.toml`
 - **Windows:** `%APPDATA%\paycalc\config\config.toml`
-- **Override:** variável de ambiente `PAYCALC_CONFIG=/caminho/config.toml`
-
-Exemplo de `config.toml`:
+- **Override:** `PAYCALC_CONFIG=/caminho/config.toml`
 
 ```toml
 default_profile = "xp"
@@ -134,10 +131,26 @@ cashback_pct = "1,00"
 annual_cdi_pct = "12,00"
 apply_ir = false
 cashback_pct = "1,50"
+```
 
-[profiles.liquido]
-monthly_net_rate_pct = "0,85"
-cashback_pct = "1,00"
+---
+
+## Instalação & Uso — App Mobile (`mobile/`)
+
+O app mobile compartilha exatamente o mesmo motor matemático do binário Rust (verificado pelos mesmos Golden Tests), com tema claro/escuro automático, atalhos de parcelamento (`3x`/`6x`/`10x`/`12x`), evolução mês a mês virtualizada e perfis locais.
+
+```bash
+cd mobile
+npm install --legacy-peer-deps
+npx expo start
+```
+
+Para gerar o APK Android localmente (requer Android SDK + Java 17):
+
+```bash
+cd mobile
+npx expo prebuild --platform android --clean
+cd android && ./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a
 ```
 
 ---
@@ -161,22 +174,33 @@ Dadas as entradas $V_{\text{cheio}}$, desconto Pix $d$, parcelas $N$, taxa mensa
 ## Arquitetura
 
 ```text
-src/
-├── domain/   # Motor financeiro puro (apenas rust_decimal; zero deps de TUI)
-├── config/   # Leitura de perfis TOML cross-platform (directories)
-├── app/      # Máquina de estados, parser pt-BR e ações semânticas
-├── ui/       # Renderização stateless Ratatui (responsiva + NO_COLOR)
-└── main.rs   # CLI (clap), lifecycle panic-safe do terminal e loop event-driven
+paycalc/
+├── src/                # CLI & TUI em Rust
+│   ├── domain/         # Motor financeiro puro (apenas rust_decimal)
+│   ├── config/         # Perfis TOML cross-platform (directories)
+│   ├── app/            # Máquina de estados, parser pt-BR e ações
+│   ├── ui/             # Renderização stateless Ratatui (responsiva + NO_COLOR)
+│   └── main.rs         # CLI (clap), lifecycle panic-safe e loop event-driven
+└── mobile/             # App iOS, Android e Web (Expo + React Native)
+    ├── app/            # Rotas Expo Router (index, projection, profiles)
+    └── src/            # Motor decimal.js, estado, tokens e componentes
 ```
 
 ## Testes e Qualidade
 
 ```bash
-cargo test
-cargo clippy --all-targets -- -D warnings
+# Rust (unit, Golden Tests, proptest, UI TestBackend, Clippy)
+cargo test && cargo clippy --all-targets -- -D warnings
+
+# Mobile (TypeScript strict + Golden Tests Decimal)
+cd mobile && npx tsc --noEmit && bun test
 ```
 
-Inclui **Golden Test Cases** validados em `Decimal`, **property-based tests** (`proptest` de monotonicidade e fuzzing zero-panic), testes de parser pt-BR/TOML e **snapshots headless de UI** com `ratatui::backend::TestBackend`.
+---
+
+## Licença
+
+Distribuído sob a licença **MIT**. Veja [LICENSE](LICENSE) para mais detalhes.
 
 ---
 

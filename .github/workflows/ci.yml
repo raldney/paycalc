@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  rust:
+    name: Rust (Tests, Clippy & Air-Gap)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+      - uses: Swatinem/rust-cache@v2
+      - name: Run unit & property tests
+        run: cargo test --locked
+      - name: Run Clippy
+        run: cargo clippy --all-targets --locked -- -D warnings
+      - name: Verify air-gapped Cargo.lock (zero network crates)
+        run: |
+          if grep -Eq '^name = "(reqwest|hyper|ureq|curl|tokio|surf|attohttpc|isahc|h2|http)"' Cargo.lock; then
+            echo "Network crate detected in Cargo.lock"
+            exit 1
+          fi
+          echo "Air-gap check passed"
+
+  mobile:
+    name: Mobile (TypeScript & Decimal Engine Tests)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - name: Install dependencies
+        run: npm ci --legacy-peer-deps
+      - name: TypeScript typecheck
+        run: npx tsc --noEmit
+      - name: Run Decimal engine tests
+        run: bun test
